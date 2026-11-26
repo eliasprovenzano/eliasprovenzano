@@ -300,6 +300,38 @@
             color: var(--text-secondary);
         }
 
+        /* Recuadro de Letra */
+        .lyrics-box {
+            grid-column: 1 / -1;
+            background-color: rgba(15, 23, 42, 0.6);
+            border-radius: 10px;
+            padding: 1.5rem 2rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            margin-top: 0.5rem;
+        }
+
+        .lyrics-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .lyrics-content {
+            white-space: pre-line;
+            color: var(--text-color);
+            font-size: 1rem;
+            line-height: 1.8;
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
         /* Sección de Vídeos */
         .videos-section {
             background-color: var(--card-bg);
@@ -333,7 +365,7 @@
 
         .video-wrapper {
             position: relative;
-            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            padding-bottom: 56.25%;
             height: 0;
             background-color: #000;
         }
@@ -497,6 +529,17 @@
                     <!-- Tracks renderizados dinámicamente -->
                 </ul>
             </div>
+
+            <!-- Recuadro de Letra -->
+            <div class="lyrics-box">
+                <div class="lyrics-header">
+                    <i class="fa-solid fa-align-left"></i>
+                    <span id="lyricsTitle">Letra</span>
+                </div>
+                <div class="lyrics-content" id="lyricsContent">
+                    Selecciona una canción para ver su letra.
+                </div>
+            </div>
         </section>
 
         <!-- Sección Vídeos -->
@@ -544,7 +587,21 @@
                 album: "Sencillo 2026",
                 duration: "--:--",
                 cover: "portada1.jpg",
-                src: "looper blues.mp3"
+                src: "looper blues.mp3",
+                lyrics: `Mis ojos duelen
+No pueden mirar
+Esto que acontece
+Me puede matar
+Todo se oscurece
+Y me obnubila
+Confundo hologramas
+Con lo real
+Hay habladurías
+Y difamaciones
+Que se esparcen
+Como sombras sin razón
+Me pregunto si al final
+Podre descansar y sonreír`
             },
             {
                 id: 2,
@@ -553,7 +610,21 @@
                 album: "Sencillo 2026",
                 duration: "--:--",
                 cover: "portada1.jpg",
-                src: "epilogo.mp3"
+                src: "epilogo.mp3",
+                lyrics: `Casi me olvido 
+De que hoy es domingo 
+No tengo un abrigo 
+Y estoy en el frio 
+Como un midas a la inversa
+No me quedan mas caretas que mostrar 
+Me quedo por fuera
+Me marcho por dentro 
+No quedan intentos 
+Tan solo lamentos 
+Ha pasado mucho tiempo 
+Y me pregunto si todo en la vida es aguntar 
+Fueron muchos los intentos 
+Y todo en mi vida fue aguantar`
             },
             {
                 id: 3,
@@ -562,7 +633,28 @@
                 album: "Sencillo 2026",
                 duration: "--:--",
                 cover: "portada1.jpg",
-                src: "exorcismo.mp3"
+                src: "exorcismo.mp3",
+                lyrics: `Vagamos una noche
+Con el peso de la culpa
+Siempre que surgen reproches
+Quiero perderme en la bruma
+Meditar si quiero
+Volver a empezar
+En los ojos de Casandra
+Puedo mirar el mañana
+Y se envenena la mente
+El tiempo odiando a la gente
+Intentar
+Aprendo en el viaje de hoy
+Abandona este cuerpo
+Vuelve en algo mejor
+Pienso en ello en silencio
+Ahora entiendo quien soy
+Alfa y omega es uno
+Al menos por un segundo
+Quiero olvidarme del mundo
+Señal y antena repudio
+Proyectar lo bueno no puede dañar`
             },
             {
                 id: 4,
@@ -571,7 +663,27 @@
                 album: "Sencillo 2026",
                 duration: "--:--",
                 cover: "portada1.jpg",
-                src: "gen de la locura.mp3"
+                src: "gen de la locura.mp3",
+                lyrics: `Te observe reptando
+Cambiabas de piel
+En aquel instante
+Quise un anaquel
+Las maquinas no lloran
+Te esclavizaran
+Hombre bestia
+O mujer
+Buscaba absolutos
+Y hoy sobrevivo
+La euforia
+Se murió ayer
+Árbol has nacido
+Para dar sombra
+Conjuro creaste
+Para maldecir
+Gen de la locura
+No busques tu cura
+Gen de la locura
+Tú debes vivir`
             },
             {
                 id: 5,
@@ -580,7 +692,27 @@
                 album: "Sencillo 2026",
                 duration: "--:--",
                 cover: "portada1.jpg",
-                src: "acaros en tu boca.mp3"
+                src: "acaros en tu boca.mp3",
+                lyrics: `Los secretos que no cuento
+Me los guardo y me ahogan
+Los momentos de silencio
+Los que a veces me reprochan
+Ácaros en tu boca
+Se mueren los deseos
+Ácaros en tu boca
+Eso veo.
+Compro indulgencias
+Para llegar a no sé donde
+Tengo los modales
+Que me llevaran hacia el abismo
+Entumecido me acosté
+Para ver tv
+Entumecido me acosté
+Para dejar de vivir
+Ácaros en tu boca
+Se mueren los deseos
+Ácaros en tu boca
+Eso veo.`
             },
             {
                 id: 6,
@@ -589,46 +721,47 @@
                 album: "Sencillo 2026",
                 duration: "--:--",
                 cover: "portada1.jpg",
-                src: "go on.mp3"
+                src: "go on.mp3",
+                lyrics: `Tema instrumental.`
             }
         ];
 
         const videoList = [
             {
                 title: "Cruzando el Chinvat",
-                description: "Presentación / Proceso Creativo",
+                description: "Música instrumental / Proceso Creativo",
                 src: "https://www.youtube.com/embed/g7U6NAnWe8Q"
             },
             {
                 title: "Almost Bach",
-                description: "Improvisacion",
+                description: "Música instrumental / Improvisación",
                 src: "https://www.youtube.com/embed/4ym_FTCK0Zw"
             },
             {
-                title: "didi neoclasico",
-                description: "didi metal",
+                title: "Didi Neoclásico",
+                description: "Música instrumental / Estilo Neoclásico",
                 src: "https://www.youtube.com/embed/hno94swny1k"
             },
             {
-                title: "didipicking",
-                description: "didi metal ",
+                title: "Vídeo 4",
+                description: "Música instrumental / Sesión en vivo",
                 src: "https://www.youtube.com/embed/kbN6Ttxb2fY"
             },
             {
-                title: "the godfather",
-                description: "Didi metal ",
+                title: "Vídeo 5",
+                description: "Música instrumental / Presentación",
                 src: "https://www.youtube.com/embed/HT6veWCEykw"
             },
             {
-                title: "thunder cats",
-                description: "didi metal",
+                title: "Vídeo 6",
+                description: "Música instrumental / Visualizer",
                 src: "https://www.youtube.com/embed/XW8iVNif6XU"
             }
         ];
 
-        // Sincronización en caché del navegador (v10)
-        localStorage.setItem('elias_playlist_v10', JSON.stringify(defaultTracks));
-        let playlist = JSON.parse(localStorage.getItem('elias_playlist_v10'));
+        // Sincronización en caché (v12)
+        localStorage.setItem('elias_playlist_v12', JSON.stringify(defaultTracks));
+        let playlist = JSON.parse(localStorage.getItem('elias_playlist_v12'));
         let currentTrackIndex = 0;
         let isPlaying = false;
 
@@ -642,6 +775,8 @@
         const currentTimeEl = document.getElementById('currentTime');
         const durationTimeEl = document.getElementById('durationTime');
         const videosGrid = document.getElementById('videosGrid');
+        const lyricsTitleEl = document.getElementById('lyricsTitle');
+        const lyricsContentEl = document.getElementById('lyricsContent');
 
         function renderVideos() {
             videosGrid.innerHTML = '';
@@ -696,6 +831,10 @@
             document.getElementById('currentTitle').textContent = track.title;
             document.getElementById('currentArtist').textContent = track.artist;
             
+            lyricsTitleEl.textContent = `Letra — ${track.title}`;
+            lyricsContentEl.textContent = track.lyrics ? track.lyrics : "Letra no disponible para este tema.";
+            lyricsContentEl.scrollTop = 0;
+
             const coverImg = document.getElementById('currentCover');
             coverImg.src = track.cover;
             coverImg.onerror = function() {
