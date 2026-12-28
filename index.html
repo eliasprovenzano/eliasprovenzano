@@ -370,7 +370,7 @@
             background-color: #000;
         }
 
-        .video-wrapper iframe, 
+        .video-wrapper iframe,
         .video-wrapper video {
             position: absolute;
             top: 0;
@@ -611,19 +611,19 @@ Podre descansar y sonreír`
                 duration: "--:--",
                 cover: "portada1.jpg",
                 src: "epilogo.mp3",
-                lyrics: `Casi me olvido 
-De que hoy es domingo 
-No tengo un abrigo 
-Y estoy en el frio 
+                lyrics: `Casi me olvido
+De que hoy es domingo
+No tengo un abrigo
+Y estoy en el frio
 Como un midas a la inversa
-No me quedan mas caretas que mostrar 
+No me quedan mas caretas que mostrar
 Me quedo por fuera
-Me marcho por dentro 
-No quedan intentos 
-Tan solo lamentos 
-Ha pasado mucho tiempo 
-Y me pregunto si todo en la vida es aguntar 
-Fueron muchos los intentos 
+Me marcho por dentro
+No quedan intentos
+Tan solo lamentos
+Ha pasado mucho tiempo
+Y me pregunto si todo en la vida es aguntar
+Fueron muchos los intentos
 Y todo en mi vida fue aguantar`
             },
             {
@@ -756,19 +756,13 @@ Eso veo.`
                 title: "Vídeo 6",
                 description: "Música instrumental / Visualizer",
                 src: "https://www.youtube.com/embed/XW8iVNif6XU"
-            },{
-                title: "Vídeo 6",
-                description: "Música instrumental / Visualizer",
-                src: "https://www.youtube.com/embed/XW8iVNif6XU"
             },
             {
                 title: "cruzando el chinvat 2",
-                description: "Música instrumental",
+                description: "Música instrumental / Vídeo 7",
                 src: "https://www.youtube.com/embed/bnEPp0WtPlo"
             }
         ];
-        ];
-        
 
         // Sincronización en caché (v12)
         localStorage.setItem('elias_playlist_v12', JSON.stringify(defaultTracks));
@@ -794,7 +788,7 @@ Eso veo.`
             videoList.forEach(vid => {
                 const card = document.createElement('div');
                 card.className = 'video-card';
-                
+
                 let mediaElement = '';
                 if (vid.src.includes('youtube.com') || vid.src.includes('youtu.be')) {
                     mediaElement = `<iframe src="${vid.src}" allowfullscreen></iframe>`;
@@ -838,10 +832,10 @@ Eso veo.`
         function loadTrack(index, autoPlay = false) {
             currentTrackIndex = index;
             const track = playlist[currentTrackIndex];
-            
+
             document.getElementById('currentTitle').textContent = track.title;
             document.getElementById('currentArtist').textContent = track.artist;
-            
+
             lyricsTitleEl.textContent = `Letra — ${track.title}`;
             lyricsContentEl.textContent = track.lyrics ? track.lyrics : "Letra no disponible para este tema.";
             lyricsContentEl.scrollTop = 0;
@@ -853,7 +847,7 @@ Eso veo.`
             };
 
             audio.src = track.src;
-            
+
             renderPlaylist();
 
             if (autoPlay) {
@@ -895,7 +889,7 @@ Eso veo.`
             if (audio.duration) {
                 const progressPercent = (audio.currentTime / audio.duration) * 100;
                 progressFill.style.width = `${progressPercent}%`;
-                
+
                 currentTimeEl.textContent = formatTime(audio.currentTime);
                 durationTimeEl.textContent = formatTime(audio.duration);
             }
