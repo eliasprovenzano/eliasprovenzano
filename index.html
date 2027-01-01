@@ -723,7 +723,8 @@ Eso veo.`
                 cover: "portada1.jpg",
                 src: "go on.mp3",
                 lyrics: `Tema instrumental.`
-            },{
+            },
+            {
                 id: 7,
                 title: "blues de la añoranza",
                 artist: "Elias Provenzano",
@@ -748,6 +749,7 @@ Mi oportunidad
 Todavía sueño con poder
 Poder volar`
             }
+        ];
 
         const videoList = [
             {
@@ -787,9 +789,9 @@ Poder volar`
             }
         ];
 
-        // Sincronización en caché (v12)
-        localStorage.setItem('elias_playlist_v12', JSON.stringify(defaultTracks));
-        let playlist = JSON.parse(localStorage.getItem('elias_playlist_v12'));
+        // Sincronización en caché (v13)
+        localStorage.setItem('elias_playlist_v13', JSON.stringify(defaultTracks));
+        let playlist = JSON.parse(localStorage.getItem('elias_playlist_v13'));
         let currentTrackIndex = 0;
         let isPlaying = false;
 
